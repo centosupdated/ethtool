@@ -1,7 +1,7 @@
 Name:		ethtool
 Epoch:		2
 Version:	3.8
-Release:	1%{?dist}
+Release:	3%{?dist}
 Summary:	Settings tool for Ethernet NICs
 
 License:	GPLv2
@@ -49,6 +49,12 @@ make DESTDIR=%{buildroot} INSTALL='install -p' install
 %{_mandir}/man8/%{name}.8*
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2:3.8-3
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2:3.8-2
+- Mass rebuild 2013-12-27
+
 * Mon Mar 04 2013 Jaromir Capik <jcapik@redhat.com> - 2:3.8-1
 - Update to 3.8 (#916922)
 
