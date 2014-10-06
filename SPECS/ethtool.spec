@@ -1,7 +1,7 @@
 Name:		ethtool
 Epoch:		2
 Version:	3.8
-Release:	3%{?dist}
+Release:	4%{?dist}
 Summary:	Settings tool for Ethernet NICs
 
 License:	GPLv2
@@ -21,6 +21,8 @@ URL:		http://ftp.kernel.org/pub/software/network/%{name}/
 Source0:	http://ftp.kernel.org/pub/software/network/%{name}/%{name}-%{version}.tar.xz
 BuildRequires:	automake, autoconf
 Conflicts:      filesystem < 3
+Patch0:		0001-Add-string-to-display-support-for-KR-PHY.patch
+Patch1:		0002-Report-Backplane-as-supported-port.patch
 
 %description
 This utility allows querying and changing settings such as speed,
@@ -29,6 +31,8 @@ network devices, especially of Ethernet devices.
 
 %prep
 %setup -q
+%patch0 -p1
+%patch1 -p1
 
 # Only needed when using upstream git
 # aclocal
@@ -49,6 +53,9 @@ make DESTDIR=%{buildroot} INSTALL='install -p' install
 %{_mandir}/man8/%{name}.8*
 
 %changelog
+* Wed Oct  1 2014 Ivan Vecera <ivecera@redhat.com> - 2:3.8-4
+- Resolves: bz#1141736
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2:3.8-3
 - Mass rebuild 2014-01-24
 
