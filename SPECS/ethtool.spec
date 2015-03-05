@@ -1,7 +1,7 @@
 Name:		ethtool
 Epoch:		2
-Version:	3.8
-Release:	4%{?dist}
+Version:	3.15
+Release:	2%{?dist}
 Summary:	Settings tool for Ethernet NICs
 
 License:	GPLv2
@@ -21,8 +21,9 @@ URL:		http://ftp.kernel.org/pub/software/network/%{name}/
 Source0:	http://ftp.kernel.org/pub/software/network/%{name}/%{name}-%{version}.tar.xz
 BuildRequires:	automake, autoconf
 Conflicts:      filesystem < 3
-Patch0:		0001-Add-string-to-display-support-for-KR-PHY.patch
-Patch1:		0002-Report-Backplane-as-supported-port.patch
+Patch0:		0001-ethtool-copy.h-sync-with-net.patch
+Patch1:		0002-Support-for-configurable-RSS-hash-key.patch
+Patch2:		0003-Disable-test-cases-for-rxfh-hash-key-pa.patch
 
 %description
 This utility allows querying and changing settings such as speed,
@@ -33,6 +34,7 @@ network devices, especially of Ethernet devices.
 %setup -q
 %patch0 -p1
 %patch1 -p1
+%patch2 -p1
 
 # Only needed when using upstream git
 # aclocal
@@ -53,8 +55,11 @@ make DESTDIR=%{buildroot} INSTALL='install -p' install
 %{_mandir}/man8/%{name}.8*
 
 %changelog
-* Wed Oct  1 2014 Ivan Vecera <ivecera@redhat.com> - 2:3.8-4
-- Resolves: bz#1141736
+* Fri Oct 31 2014 Ivan Vecera <ivecera@redhat.com> - 2:3.15-2
+- Support for configurable RSS hash key
+
+* Mon Sep 15 2014 Ivan Vecera <ivecera@redhat.com> - 2:3.15-1
+- Update to the latest upstream
 
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2:3.8-3
 - Mass rebuild 2014-01-24
