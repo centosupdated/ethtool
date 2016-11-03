@@ -1,7 +1,7 @@
 Name:		ethtool
 Epoch:		2
-Version:	3.15
-Release:	2%{?dist}
+Version:	4.5
+Release:	3%{?dist}
 Summary:	Settings tool for Ethernet NICs
 
 License:	GPLv2
@@ -21,9 +21,13 @@ URL:		http://ftp.kernel.org/pub/software/network/%{name}/
 Source0:	http://ftp.kernel.org/pub/software/network/%{name}/%{name}-%{version}.tar.xz
 BuildRequires:	automake, autoconf
 Conflicts:      filesystem < 3
-Patch0:		0001-ethtool-copy.h-sync-with-net.patch
-Patch1:		0002-Support-for-configurable-RSS-hash-key.patch
-Patch2:		0003-Disable-test-cases-for-rxfh-hash-key-pa.patch
+Patch0:		0001-ethtool.c-fix-memory-leaks.patch
+Patch1:		0002-ethtool.c-add-support-for-ETHTOOL_xLINKSETTINGS-ioctl.patch
+Patch2:		0003-ethtool-copy.h-sync-with-net.patch
+Patch3:		0004-ethtool-Reorganizing-SFF-8024-fields-for-SFP-QSFP.patch
+Patch4:		0005-ethtool-QSFP-Plus-QSFP28-Diagnostics-Information-Sup.patch
+Patch5:		0006-ethtool-Enhancing-link-mode-bits-to-support-25G-50G-.patch
+Patch6:		0007-ethtool-Document-new-ethtool-advertise-speeds.patch
 
 %description
 This utility allows querying and changing settings such as speed,
@@ -35,6 +39,10 @@ network devices, especially of Ethernet devices.
 %patch0 -p1
 %patch1 -p1
 %patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
 
 # Only needed when using upstream git
 # aclocal
@@ -43,6 +51,8 @@ network devices, especially of Ethernet devices.
 # autoconf
 
 %build
+aclocal
+automake --gnu --add-missing --copy
 %configure
 make %{?_smp_mflags}
 
@@ -55,6 +65,17 @@ make DESTDIR=%{buildroot} INSTALL='install -p' install
 %{_mandir}/man8/%{name}.8*
 
 %changelog
+* Tue Aug 16 2016 Ivan Vecera <ivecera@redhat.com> - 2:4.5-3
+- Added support for new ETHTOOL_xLINKSETTINGS API
+- Added support for diagnostics information for QSFP Plus/QSFP28 modules
+- Added support for 25G/50G/100G supported and advertised speed modes
+
+* Fri Mar 18 2016 Ivan Vecera <ivecera@redhat.com> - 2:4.5-2
+- Fixed several memory leaks
+
+* Wed Mar 16 2016 Ivan Vecera <ivecera@redhat.com> - 2:4.5-1
+- Update to the upstream version v4.5
+
 * Fri Oct 31 2014 Ivan Vecera <ivecera@redhat.com> - 2:3.15-2
 - Support for configurable RSS hash key
 
