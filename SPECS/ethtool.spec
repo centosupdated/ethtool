@@ -1,13 +1,14 @@
 Name:		ethtool
 Epoch:		2
-Version:	4.16
-Release:	1%{?dist}
+Version:	5.0
+Release:	2%{?dist}
 Summary:	Settings tool for Ethernet NICs
 License:	GPLv2
 Group:		Applications/System
 URL:		https://www.kernel.org/pub/software/network/%{name}/
 Source0:	https://www.kernel.org/pub/software/network/%{name}/%{name}-%{version}.tar.xz
 Conflicts:	filesystem < 3
+Patch0:		0001-ethtool-Add-support-for-200Gbps-50Gbps-per-lane-link.patch
 
 %description
 This utility allows querying and changing settings such as speed,
@@ -16,6 +17,7 @@ network devices, especially of Ethernet devices.
 
 %prep
 %setup -q
+%patch0 -p1
 
 %build
 %configure
@@ -31,6 +33,12 @@ make DESTDIR=%{buildroot} INSTALL='install -p' install
 %{_mandir}/man8/%{name}.8*
 
 %changelog
+* Thu May 16 2019 Ivan Vecera <ivecera@redhat.com> - 2:5.0-2
+- Added support for 200Gbps (50Gbps/lane) link mode 
+
+* Wed Mar 13 2019 Ivan Vecera <ivecera@redhat.com> - 2:5.0-1
+- Update to 5.0 (#1688299)
+
 * Sat Apr 14 2018 Robert Scheck <robert@fedoraproject.org> - 2:4.16-1
 - Update to 4.16 (#1567447)
 
