@@ -1,12 +1,31 @@
 Name:		ethtool
 Epoch:		2
 Version:	5.8
-Release:	1%{?dist}
+Release:	3%{?dist}
 Summary:	Settings tool for Ethernet NICs
 License:	GPLv2
 Group:		Applications/System
 URL:		https://www.kernel.org/pub/software/network/%{name}/
 Source0:	https://www.kernel.org/pub/software/network/%{name}/%{name}-%{version}.tar.xz
+Patch1:		0001-netlink-Fix-the-condition-for-displaying-actual-chan.patch
+Patch2:		0002-netlink-Print-and-return-an-error-when-features-were.patch
+Patch3:		0003-netlink-get-rid-of-signed-unsigned-comparison-warnin.patch
+Patch4:		0004-ioctl-check-presence-of-eeprom-length-argument-prope.patch
+Patch5:		0005-ioctl-prevent-argc-underflow-in-do_perqueue.patch
+Patch6:		0006-ioctl-make-argc-counters-unsigned.patch
+Patch7:		0007-ioctl-get-rid-of-signed-unsigned-comparison-warnings.patch
+Patch8:		0008-get-rid-of-signed-unsigned-comparison-warnings-in-re.patch
+Patch9:		0009-settings-simplify-link_mode_info-initializers.patch
+Patch10:	0010-ioctl-convert-cmdline_info-arrays-to-named-initializ.patch
+Patch11:	0011-build-add-Wextra-to-default-CFLAGS.patch
+Patch12:	0012-ioctl-only-memset-non-NULL-link-settings.patch
+Patch13:	0013-netlink-mark-unused-function-parameters-of-non-netli.patch
+Patch14:	0014-update-UAPI-header-copies.patch
+Patch15:	0015-update-link-mode-tables.patch
+Patch16:	0016-netlink-return-ENOMEM-when-calloc-fails.patch
+Patch17:	0017-netlink-fix-memory-leak.patch
+Patch18:	0018-fix-memory-leaks-in-do_sfeatures.patch
+Patch19:	0019-netlink-fix-copy-paste-error-in-rtm_link_summary.patch
 BuildRequires:	libmnl-devel
 Conflicts:	filesystem < 3
 
@@ -17,6 +36,25 @@ network devices, especially of Ethernet devices.
 
 %prep
 %setup -q
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
+%patch12 -p1
+%patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
+%patch18 -p1
+%patch19 -p1
 
 %build
 %configure
@@ -33,6 +71,12 @@ make DESTDIR=%{buildroot} INSTALL='install -p' install
 %{_datadir}/bash-completion/completions/ethtool
 
 %changelog
+* Fri Sep 25 2020 Ivan Vecera <ivecera@redhat.com> - 2:5.8-3
+- Fixed memory leak
+
+* Thu Sep 24 2020 Ivan Vecera <ivecera@redhat.com> - 2:5.8-2
+- Add post-5.8 bugfixes
+
 * Tue Sep 15 2020 Ivan Vecera <ivecera@redhat.com> - 2:5.8-1
 - Update to 5.8 (#1878826)
 
