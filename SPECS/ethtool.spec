@@ -1,7 +1,7 @@
 Name:		ethtool
 Epoch:		2
 Version:	5.8
-Release:	3%{?dist}
+Release:	5%{?dist}
 Summary:	Settings tool for Ethernet NICs
 License:	GPLv2
 Group:		Applications/System
@@ -26,6 +26,13 @@ Patch16:	0016-netlink-return-ENOMEM-when-calloc-fails.patch
 Patch17:	0017-netlink-fix-memory-leak.patch
 Patch18:	0018-fix-memory-leaks-in-do_sfeatures.patch
 Patch19:	0019-netlink-fix-copy-paste-error-in-rtm_link_summary.patch
+Patch20:	0020-uapi-linux-update-kernel-UAPI-header-files.patch
+Patch21:	0021-netlink-settings-expand-linkstate_reply_cb-to-suppor.patch
+Patch22:	0022-netlink-prepare-for-more-per-op-info.patch
+Patch23:	0023-netlink-fix-use-after-free-in-netlink_run_handler.patch
+Patch24:	0024-netlink-fix-leaked-instances-of-struct-nl_socket.patch
+Patch25:	0025-netlink-do-not-send-messages-and-process-replies-in-.patch
+Patch26:	0026-ethtool-Improve-compatibility-between-netlink-and-io.patch
 BuildRequires:	libmnl-devel
 Conflicts:	filesystem < 3
 
@@ -55,6 +62,13 @@ network devices, especially of Ethernet devices.
 %patch17 -p1
 %patch18 -p1
 %patch19 -p1
+%patch20 -p1
+%patch21 -p1
+%patch22 -p1
+%patch23 -p1
+%patch24 -p1
+%patch25 -p1
+%patch26 -p1
 
 %build
 %configure
@@ -71,6 +85,12 @@ make DESTDIR=%{buildroot} INSTALL='install -p' install
 %{_datadir}/bash-completion/completions/ethtool
 
 %changelog
+* Thu Nov 12 2020 Ivan Vecera <ivecera@redhat.com> - 2:5.8-5
+- Fixed a regression
+
+* Fri Nov 06 2020 Ivan Vecera <ivecera@redhat.com> - 2:5.8-4
+- Added support for extended link state reporting
+
 * Fri Sep 25 2020 Ivan Vecera <ivecera@redhat.com> - 2:5.8-3
 - Fixed memory leak
 
