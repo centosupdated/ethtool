@@ -1,14 +1,40 @@
 Name:		ethtool
 Epoch:		2
-Version:	5.0
-Release:	2%{?dist}
+Version:	5.8
+Release:	5%{?dist}
 Summary:	Settings tool for Ethernet NICs
 License:	GPLv2
 Group:		Applications/System
 URL:		https://www.kernel.org/pub/software/network/%{name}/
 Source0:	https://www.kernel.org/pub/software/network/%{name}/%{name}-%{version}.tar.xz
+Patch1:		0001-netlink-Fix-the-condition-for-displaying-actual-chan.patch
+Patch2:		0002-netlink-Print-and-return-an-error-when-features-were.patch
+Patch3:		0003-netlink-get-rid-of-signed-unsigned-comparison-warnin.patch
+Patch4:		0004-ioctl-check-presence-of-eeprom-length-argument-prope.patch
+Patch5:		0005-ioctl-prevent-argc-underflow-in-do_perqueue.patch
+Patch6:		0006-ioctl-make-argc-counters-unsigned.patch
+Patch7:		0007-ioctl-get-rid-of-signed-unsigned-comparison-warnings.patch
+Patch8:		0008-get-rid-of-signed-unsigned-comparison-warnings-in-re.patch
+Patch9:		0009-settings-simplify-link_mode_info-initializers.patch
+Patch10:	0010-ioctl-convert-cmdline_info-arrays-to-named-initializ.patch
+Patch11:	0011-build-add-Wextra-to-default-CFLAGS.patch
+Patch12:	0012-ioctl-only-memset-non-NULL-link-settings.patch
+Patch13:	0013-netlink-mark-unused-function-parameters-of-non-netli.patch
+Patch14:	0014-update-UAPI-header-copies.patch
+Patch15:	0015-update-link-mode-tables.patch
+Patch16:	0016-netlink-return-ENOMEM-when-calloc-fails.patch
+Patch17:	0017-netlink-fix-memory-leak.patch
+Patch18:	0018-fix-memory-leaks-in-do_sfeatures.patch
+Patch19:	0019-netlink-fix-copy-paste-error-in-rtm_link_summary.patch
+Patch20:	0020-uapi-linux-update-kernel-UAPI-header-files.patch
+Patch21:	0021-netlink-settings-expand-linkstate_reply_cb-to-suppor.patch
+Patch22:	0022-netlink-prepare-for-more-per-op-info.patch
+Patch23:	0023-netlink-fix-use-after-free-in-netlink_run_handler.patch
+Patch24:	0024-netlink-fix-leaked-instances-of-struct-nl_socket.patch
+Patch25:	0025-netlink-do-not-send-messages-and-process-replies-in-.patch
+Patch26:	0026-ethtool-Improve-compatibility-between-netlink-and-io.patch
+BuildRequires:	libmnl-devel
 Conflicts:	filesystem < 3
-Patch0:		0001-ethtool-Add-support-for-200Gbps-50Gbps-per-lane-link.patch
 
 %description
 This utility allows querying and changing settings such as speed,
@@ -17,7 +43,32 @@ network devices, especially of Ethernet devices.
 
 %prep
 %setup -q
-%patch0 -p1
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
+%patch12 -p1
+%patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
+%patch18 -p1
+%patch19 -p1
+%patch20 -p1
+%patch21 -p1
+%patch22 -p1
+%patch23 -p1
+%patch24 -p1
+%patch25 -p1
+%patch26 -p1
 
 %build
 %configure
@@ -31,8 +82,24 @@ make DESTDIR=%{buildroot} INSTALL='install -p' install
 %doc AUTHORS ChangeLog* NEWS README
 %{_sbindir}/%{name}
 %{_mandir}/man8/%{name}.8*
+%{_datadir}/bash-completion/completions/ethtool
 
 %changelog
+* Thu Nov 12 2020 Ivan Vecera <ivecera@redhat.com> - 2:5.8-5
+- Fixed a regression
+
+* Fri Nov 06 2020 Ivan Vecera <ivecera@redhat.com> - 2:5.8-4
+- Added support for extended link state reporting
+
+* Fri Sep 25 2020 Ivan Vecera <ivecera@redhat.com> - 2:5.8-3
+- Fixed memory leak
+
+* Thu Sep 24 2020 Ivan Vecera <ivecera@redhat.com> - 2:5.8-2
+- Add post-5.8 bugfixes
+
+* Tue Sep 15 2020 Ivan Vecera <ivecera@redhat.com> - 2:5.8-1
+- Update to 5.8 (#1878826)
+
 * Thu May 16 2019 Ivan Vecera <ivecera@redhat.com> - 2:5.0-2
 - Added support for 200Gbps (50Gbps/lane) link mode 
 
