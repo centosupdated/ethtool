@@ -1,1 +1,2 @@
-SOURCES/ethtool-5.12.tar.xz
+SOURCES/gpgkey-*
+SOURCES/ethtool-*.tar.xz
