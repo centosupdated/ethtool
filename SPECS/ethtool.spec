@@ -1,7 +1,7 @@
 Name:		ethtool
 Epoch:		2
 Version:	5.8
-Release:	6%{?dist}
+Release:	7%{?dist}
 Summary:	Settings tool for Ethernet NICs
 License:	GPLv2
 Group:		Applications/System
@@ -44,6 +44,11 @@ Patch34:	0034-netlink-support-u32-enumerated-types-in-pretty-print.patch
 Patch35:	0035-netlink-support-64-bit-attribute-types-in-pretty-pri.patch
 Patch36:	0036-netlink-add-descriptions-for-genetlink-policy-dumps.patch
 Patch37:	0037-netlink-add-message-descriptions-for-pause-stats.patch
+Patch38:        0038-update-UAPI-header-copies.patch
+Patch39:        0039-netlink-settings-Add-netlink-support-for-lanes-param.patch
+Patch40:        0040-netlink-settings-Expose-the-number-of-lanes-in-use.patch
+Patch41:        0041-shell-completion-Add-completion-for-lanes.patch
+Patch42:        0042-man-Add-man-page-for-setting-lanes-parameter.patch
 BuildRequires:	libmnl-devel
 Conflicts:	filesystem < 3
 
@@ -91,6 +96,11 @@ network devices, especially of Ethernet devices.
 %patch35 -p1
 %patch36 -p1
 %patch37 -p1
+%patch38 -p1
+%patch39 -p1
+%patch40 -p1
+%patch41 -p1
+%patch42 -p1
 
 %build
 %configure
@@ -107,6 +117,9 @@ make DESTDIR=%{buildroot} INSTALL='install -p' install
 %{_datadir}/bash-completion/completions/ethtool
 
 %changelog
+* Thu Jun 03 2021 Ivan Vecera <ivecera@redhat.com> - 2:5.8-7
+- Added support for lanes
+
 * Thu Mar 11 2021 Ivan Vecera <ivecera@redhat.com> - 2:5.8-6
 - Added support for pause frame statistics
 
