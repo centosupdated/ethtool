@@ -1,7 +1,7 @@
 Summary:        Settings tool for Ethernet NICs
 Name:           ethtool
 Epoch:          2
-Version:        5.13
+Version:        5.14
 Release:        1%{?dist}
 License:        GPLv2
 URL:            https://www.kernel.org/pub/software/network/%{name}/
@@ -43,7 +43,13 @@ make check
 %{_mandir}/man8/%{name}.8*
 
 %changelog
-* Fri Jul  9 2021 Michel Alexandre Salim <salimma@fedoraproject.org> - 2:5.13-1
+* Mon Sep 13 2021 Robert Scheck <robert@fedoraproject.org> - 2:5.14-1
+- Upgrade to 5.14 (#2003485)
+
+* Wed Jul 21 2021 Fedora Release Engineering <releng@fedoraproject.org> - 2:5.13-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
+
+* Fri Jul 09 2021 Robert Scheck <robert@fedoraproject.org> - 2:5.13-1
 - Upgrade to 5.13 (#1980586)
 
 * Mon May 03 2021 Robert Scheck <robert@fedoraproject.org> - 2:5.12-1
