@@ -1,0 +1,50 @@
+From ca9ed7a3b07e68b17f63ce8de6c201267ef48887 Mon Sep 17 00:00:00 2001
+From: Jakub Kicinski <kuba@kernel.org>
+Date: Sun, 18 Oct 2020 14:31:47 -0700
+Subject: [PATCH 30/37] separate FLAGS out in -h
+
+Help output is quite crowded already with every command
+being prefixed by --debug and --json options, and we're
+about to add a third one.
+
+Add an indirection.
+
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Michal Kubecek <mkubecek@suse.cz>
+(cherry picked from commit d944e60dbeee28ef0c3581e6a90f2e3b75b1c8f7)
+---
+ ethtool.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/ethtool.c b/ethtool.c
+index 32ef80add923..9b56b0e2a628 100644
+--- a/ethtool.c
++++ b/ethtool.c
+@@ -5963,10 +5963,10 @@ static int show_usage(struct cmd_context *ctx __maybe_unused)
+ 	fprintf(stdout, PACKAGE " version " VERSION "\n");
+ 	fprintf(stdout,
+ 		"Usage:\n"
+-		"        ethtool [ --debug MASK ][ --json ] DEVNAME\t"
++		"        ethtool [ FLAGS ] DEVNAME\t"
+ 		"Display standard information about device\n");
+ 	for (i = 0; args[i].opts; i++) {
+-		fputs("        ethtool [ --debug MASK ][ --json ] ", stdout);
++		fputs("        ethtool [ FLAGS ] ", stdout);
+ 		fprintf(stdout, "%s %s\t%s\n",
+ 			args[i].opts,
+ 			args[i].no_dev ? "\t" : "DEVNAME",
+@@ -5975,7 +5975,10 @@ static int show_usage(struct cmd_context *ctx __maybe_unused)
+ 			fputs(args[i].xhelp, stdout);
+ 	}
+ 	nl_monitor_usage();
+-	fprintf(stdout, "Not all options support JSON output\n");
++	fprintf(stdout, "\n");
++	fprintf(stdout, "FLAGS:\n");
++	fprintf(stdout, "	--debug MASK	turn on debugging messages\n");
++	fprintf(stdout, "	--json		enable JSON output format (not supported by all commands)\n");
+ 
+ 	return 0;
+ }
+-- 
+2.26.2
+
