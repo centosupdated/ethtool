@@ -1,8 +1,8 @@
 Summary:        Settings tool for Ethernet NICs
 Name:           ethtool
 Epoch:          2
-Version:        5.10
-Release:        4%{?dist}
+Version:        5.16
+Release:        1%{?dist}
 License:        GPLv2
 URL:            https://www.kernel.org/pub/software/network/%{name}/
 Source0:        https://www.kernel.org/pub/software/network/%{name}/%{name}-%{version}.tar.xz
@@ -30,6 +30,9 @@ xzcat '%{SOURCE0}' | %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}
 %install
 %make_install
 
+%check
+make check
+
 %files
 %license COPYING LICENSE
 %doc AUTHORS ChangeLog* NEWS README
@@ -40,6 +43,11 @@ xzcat '%{SOURCE0}' | %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}
 %{_mandir}/man8/%{name}.8*
 
 %changelog
+* Wed Jan 19 2022 Davide Cavalca <dcavalca@centosproject.org> - 2:5.16-1
+- Update to 5.16
+  Resolves: rhbz#2042556
+- Run tests during package build
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 2:5.10-4
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
