@@ -1,54 +1,12 @@
 Name:		ethtool
 Epoch:		2
-Version:	5.8
-Release:	7%{?dist}
+Version:	5.13
+Release:	1%{?dist}
 Summary:	Settings tool for Ethernet NICs
 License:	GPLv2
 Group:		Applications/System
 URL:		https://www.kernel.org/pub/software/network/%{name}/
 Source0:	https://www.kernel.org/pub/software/network/%{name}/%{name}-%{version}.tar.xz
-Patch1:		0001-netlink-Fix-the-condition-for-displaying-actual-chan.patch
-Patch2:		0002-netlink-Print-and-return-an-error-when-features-were.patch
-Patch3:		0003-netlink-get-rid-of-signed-unsigned-comparison-warnin.patch
-Patch4:		0004-ioctl-check-presence-of-eeprom-length-argument-prope.patch
-Patch5:		0005-ioctl-prevent-argc-underflow-in-do_perqueue.patch
-Patch6:		0006-ioctl-make-argc-counters-unsigned.patch
-Patch7:		0007-ioctl-get-rid-of-signed-unsigned-comparison-warnings.patch
-Patch8:		0008-get-rid-of-signed-unsigned-comparison-warnings-in-re.patch
-Patch9:		0009-settings-simplify-link_mode_info-initializers.patch
-Patch10:	0010-ioctl-convert-cmdline_info-arrays-to-named-initializ.patch
-Patch11:	0011-build-add-Wextra-to-default-CFLAGS.patch
-Patch12:	0012-ioctl-only-memset-non-NULL-link-settings.patch
-Patch13:	0013-netlink-mark-unused-function-parameters-of-non-netli.patch
-Patch14:	0014-update-UAPI-header-copies.patch
-Patch15:	0015-update-link-mode-tables.patch
-Patch16:	0016-netlink-return-ENOMEM-when-calloc-fails.patch
-Patch17:	0017-netlink-fix-memory-leak.patch
-Patch18:	0018-fix-memory-leaks-in-do_sfeatures.patch
-Patch19:	0019-netlink-fix-copy-paste-error-in-rtm_link_summary.patch
-Patch20:	0020-uapi-linux-update-kernel-UAPI-header-files.patch
-Patch21:	0021-netlink-settings-expand-linkstate_reply_cb-to-suppor.patch
-Patch22:	0022-netlink-prepare-for-more-per-op-info.patch
-Patch23:	0023-netlink-fix-use-after-free-in-netlink_run_handler.patch
-Patch24:	0024-netlink-fix-leaked-instances-of-struct-nl_socket.patch
-Patch25:	0025-netlink-do-not-send-messages-and-process-replies-in-.patch
-Patch26:	0026-ethtool-Improve-compatibility-between-netlink-and-io.patch
-Patch27:	0027-update-UAPI-header-copies.patch
-Patch28:	0028-update-UAPI-header-copies.patch
-Patch29:	0029-pause-add-json-support.patch
-Patch30:	0030-separate-FLAGS-out-in-h.patch
-Patch31:	0031-add-support-for-stats-in-subcommands.patch
-Patch32:	0032-netlink-use-policy-dumping-to-check-if-stats-flag-is.patch
-Patch33:	0033-pause-add-support-for-dumping-statistics.patch
-Patch34:	0034-netlink-support-u32-enumerated-types-in-pretty-print.patch
-Patch35:	0035-netlink-support-64-bit-attribute-types-in-pretty-pri.patch
-Patch36:	0036-netlink-add-descriptions-for-genetlink-policy-dumps.patch
-Patch37:	0037-netlink-add-message-descriptions-for-pause-stats.patch
-Patch38:        0038-update-UAPI-header-copies.patch
-Patch39:        0039-netlink-settings-Add-netlink-support-for-lanes-param.patch
-Patch40:        0040-netlink-settings-Expose-the-number-of-lanes-in-use.patch
-Patch41:        0041-shell-completion-Add-completion-for-lanes.patch
-Patch42:        0042-man-Add-man-page-for-setting-lanes-parameter.patch
 BuildRequires:	libmnl-devel
 Conflicts:	filesystem < 3
 
@@ -59,48 +17,6 @@ network devices, especially of Ethernet devices.
 
 %prep
 %setup -q
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
-%patch8 -p1
-%patch9 -p1
-%patch10 -p1
-%patch11 -p1
-%patch12 -p1
-%patch13 -p1
-%patch14 -p1
-%patch15 -p1
-%patch16 -p1
-%patch17 -p1
-%patch18 -p1
-%patch19 -p1
-%patch20 -p1
-%patch21 -p1
-%patch22 -p1
-%patch23 -p1
-%patch24 -p1
-%patch25 -p1
-%patch26 -p1
-%patch27 -p1
-%patch28 -p1
-%patch29 -p1
-%patch30 -p1
-%patch31 -p1
-%patch32 -p1
-%patch33 -p1
-%patch34 -p1
-%patch35 -p1
-%patch36 -p1
-%patch37 -p1
-%patch38 -p1
-%patch39 -p1
-%patch40 -p1
-%patch41 -p1
-%patch42 -p1
 
 %build
 %configure
@@ -117,6 +33,9 @@ make DESTDIR=%{buildroot} INSTALL='install -p' install
 %{_datadir}/bash-completion/completions/ethtool
 
 %changelog
+* Thu Nov 18 2021 Ivan Vecera <ivecera@redhat.com> - 2:5.13-1
+- Updated to upstream v5.13
+
 * Thu Jun 03 2021 Ivan Vecera <ivecera@redhat.com> - 2:5.8-7
 - Added support for lanes
 
