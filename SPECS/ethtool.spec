@@ -1,7 +1,7 @@
 Name:		ethtool
 Epoch:		2
 Version:	5.13
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	Settings tool for Ethernet NICs
 License:	GPLv2
 Group:		Applications/System
@@ -10,6 +10,42 @@ Source0:	https://www.kernel.org/pub/software/network/%{name}/%{name}-%{version}.
 BuildRequires:	libmnl-devel
 Conflicts:	filesystem < 3
 
+Patch1:		0001-sff-8636-Fix-parsing-of-Page-03h-in-IOCTL-path.patch
+Patch2:		0002-cmis-Fix-invalid-memory-access-in-IOCTL-path.patch
+Patch3:		0003-netlink-eeprom-Fallback-to-IOCTL-when-a-complete-hex.patch
+Patch4:		0004-ethtool-Fix-compilation-warning-when-pretty-dump-is-.patch
+Patch5:		0005-netlink-eeprom-Fix-compilation-when-pretty-dump-is-d.patch
+Patch6:		0006-cmis-Fix-CLEI-code-parsing.patch
+Patch7:		0007-cmis-Fix-wrong-define-name.patch
+Patch8:		0008-cmis-Correct-comment.patch
+Patch9:		0009-sff-8636-Remove-incorrect-comment.patch
+Patch10:	0010-sff-8636-Fix-incorrect-function-name.patch
+Patch11:	0011-sff-8636-Convert-if-statement-to-switch-case.patch
+Patch12:	0012-sff-8636-Remove-extra-blank-lines.patch
+Patch13:	0013-cmis-Rename-CMIS-parsing-functions.patch
+Patch14:	0014-cmis-Initialize-CMIS-memory-map.patch
+Patch15:	0015-cmis-Use-memory-map-during-parsing.patch
+Patch16:	0016-cmis-Consolidate-code-between-IOCTL-and-netlink-path.patch
+Patch17:	0017-sff-8636-Rename-SFF-8636-parsing-functions.patch
+Patch18:	0018-sff-8636-Initialize-SFF-8636-memory-map.patch
+Patch19:	0019-sff-8636-Use-memory-map-during-parsing.patch
+Patch20:	0020-sff-8636-Consolidate-code-between-IOCTL-and-netlink-.patch
+Patch21:	0021-sff-8079-Split-SFF-8079-parsing-function.patch
+Patch22:	0022-netlink-eeprom-Export-a-function-to-request-an-EEPRO.patch
+Patch23:	0023-cmis-Request-specific-pages-for-parsing-in-netlink-p.patch
+Patch24:	0024-sff-8636-Request-specific-pages-for-parsing-in-netli.patch
+Patch25:	0025-sff-8079-Request-specific-pages-for-parsing-in-netli.patch
+Patch26:	0026-netlink-eeprom-Defer-page-requests-to-individual-par.patch
+Patch27:	0027-sff-8636-Use-an-SFF-8636-specific-define-for-maximum.patch
+Patch28:	0028-sff-common-Move-OFFSET_TO_U16_PTR-to-common-header-f.patch
+Patch29:	0029-cmis-Initialize-Page-02h-in-memory-map.patch
+Patch30:	0030-cmis-Initialize-Banked-Page-11h-in-memory-map.patch
+Patch31:	0031-cmis-Parse-and-print-diagnostic-information.patch
+Patch32:	0032-cmis-Print-Module-State-and-Fault-Cause.patch
+Patch33:	0033-cmis-Print-Module-Level-Controls.patch
+Patch34:	0034-sff-8636-Print-Power-set-and-Power-override-bits.patch
+Patch35:	0035-sff-8079-8472-Fix-missing-sff-8472-output-in-netlink.patch
+
 %description
 This utility allows querying and changing settings such as speed,
 port, auto-negotiation, PCI locations and checksum offload on many
@@ -17,6 +53,41 @@ network devices, especially of Ethernet devices.
 
 %prep
 %setup -q
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
+%patch12 -p1
+%patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
+%patch18 -p1
+%patch19 -p1
+%patch20 -p1
+%patch21 -p1
+%patch22 -p1
+%patch23 -p1
+%patch24 -p1
+%patch25 -p1
+%patch26 -p1
+%patch27 -p1
+%patch28 -p1
+%patch29 -p1
+%patch30 -p1
+%patch31 -p1
+%patch32 -p1
+%patch33 -p1
+%patch34 -p1
+%patch35 -p1
 
 %build
 %configure
@@ -33,6 +104,9 @@ make DESTDIR=%{buildroot} INSTALL='install -p' install
 %{_datadir}/bash-completion/completions/ethtool
 
 %changelog
+* Thu Jun 02 2022 Ivan Vecera <ivecera@redhat.com> - 2:5.13-2
+- Module (SFP/QSFP/CMIS) related bugfixes
+
 * Thu Nov 18 2021 Ivan Vecera <ivecera@redhat.com> - 2:5.13-1
 - Updated to upstream v5.13
 
