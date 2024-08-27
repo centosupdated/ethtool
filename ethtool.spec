@@ -1,13 +1,14 @@
 Summary:        Settings tool for Ethernet NICs
 Name:           ethtool
 Epoch:          2
-Version:        5.16
+Version:        6.10
 Release:        1%{?dist}
-License:        GPLv2
+# {json_print,qsfp,sff-common}.{c,h} are GPL-2.0-or-later, rest is GPL-2.0-only
+License:        GPL-2.0-only AND GPL-2.0-or-later
 URL:            https://www.kernel.org/pub/software/network/%{name}/
 Source0:        https://www.kernel.org/pub/software/network/%{name}/%{name}-%{version}.tar.xz
 Source1:        https://www.kernel.org/pub/software/network/%{name}/%{name}-%{version}.tar.sign
-Source2:        gpgkey-D2CB120AB45957B721CD9596F4554567B91DE934.gpg
+Source2:        https://keys.openpgp.org/vks/v1/by-fingerprint/D2CB120AB45957B721CD9596F4554567B91DE934
 BuildRequires:  gnupg2, xz
 BuildRequires:  gcc
 BuildRequires:  libmnl-devel
@@ -21,7 +22,7 @@ network devices, especially of Ethernet devices.
 
 %prep
 xzcat '%{SOURCE0}' | %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data=-
-%setup -q
+%autosetup
 
 %build
 %configure
@@ -43,6 +44,66 @@ make check
 %{_mandir}/man8/%{name}.8*
 
 %changelog
+* Sat Aug 10 2024 Robert Scheck <robert@fedoraproject.org> - 2:6.10-1
+- Upgrade to 6.10 (#2303870)
+
+* Wed Jul 17 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2:6.9-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_41_Mass_Rebuild
+
+* Thu May 23 2024 Robert Scheck <robert@fedoraproject.org> - 2:6.9-1
+- Upgrade to 6.9 (#2283033)
+
+* Mon Jan 29 2024 Robert Scheck <robert@fedoraproject.org> - 2:6.7-1
+- Upgrade to 6.7 (#2260796)
+
+* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2:6.6-3
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
+
+* Fri Jan 19 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2:6.6-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
+
+* Sat Nov 25 2023 Robert Scheck <robert@fedoraproject.org> - 2:6.6-1
+- Upgrade to 6.6 (#2251292)
+
+* Wed Sep 13 2023 Robert Scheck <robert@fedoraproject.org> - 2:6.5-1
+- Upgrade to 6.5 (#2238637)
+
+* Wed Jul 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 2:6.4-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
+
+* Sun Jul 02 2023 Robert Scheck <robert@fedoraproject.org> - 2:6.4-1
+- Upgrade to 6.4 (#2219094)
+
+* Mon May 15 2023 Robert Scheck <robert@fedoraproject.org> - 2:6.3-1
+- Upgrade to 6.3 (#2203915)
+
+* Wed Feb 22 2023 Robert Scheck <robert@fedoraproject.org> - 2:6.2-1
+- Upgrade to 6.2 (#2172201)
+
+* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 2:6.1-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
+
+* Tue Dec 20 2022 Robert Scheck <robert@fedoraproject.org> - 2:6.1-1
+- Upgrade to 6.1 (#2155096)
+
+* Tue Oct 11 2022 Robert Scheck <robert@fedoraproject.org> - 2:6.0-1
+- Upgrade to 6.0 (#2133539)
+
+* Tue Aug 23 2022 Robert Scheck <robert@fedoraproject.org> - 2:5.19-1
+- Upgrade to 5.19 (#2120144)
+
+* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 2:5.18-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
+
+* Sat Jun 25 2022 Robert Scheck <robert@fedoraproject.org> - 2:5.18-1
+- Upgrade to 5.18 (#2096472)
+
+* Mon Apr 04 2022 Robert Scheck <robert@fedoraproject.org> - 2:5.17-1
+- Upgrade to 5.17 (#2071467)
+
+* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 2:5.16-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
+
 * Wed Jan 19 2022 Robert Scheck <robert@fedoraproject.org> - 2:5.16-1
 - Upgrade to 5.16 (#2042199)
 
