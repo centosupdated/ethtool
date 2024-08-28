@@ -2,13 +2,14 @@ Summary:        Settings tool for Ethernet NICs
 Name:           ethtool
 Epoch:          2
 Version:        6.10
-Release:        1%{?dist}
+Release:        1.1%{?dist}
 # {json_print,qsfp,sff-common}.{c,h} are GPL-2.0-or-later, rest is GPL-2.0-only
 License:        GPL-2.0-only AND GPL-2.0-or-later
 URL:            https://www.kernel.org/pub/software/network/%{name}/
 Source0:        https://www.kernel.org/pub/software/network/%{name}/%{name}-%{version}.tar.xz
 Source1:        https://www.kernel.org/pub/software/network/%{name}/%{name}-%{version}.tar.sign
 Source2:        https://keys.openpgp.org/vks/v1/by-fingerprint/D2CB120AB45957B721CD9596F4554567B91DE934
+Patch0:         https://git.kernel.org/pub/scm/network/ethtool/ethtool.git/patch/?id=4cbff6fb763fea892deafbe8a190387bc9d3dbad#/ethtool-fix-lanes-parameter-format.diff
 BuildRequires:  gnupg2, xz
 BuildRequires:  gcc
 BuildRequires:  libmnl-devel
@@ -22,7 +23,7 @@ network devices, especially of Ethernet devices.
 
 %prep
 xzcat '%{SOURCE0}' | %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data=-
-%autosetup
+%autosetup -p1
 
 %build
 %configure
@@ -44,6 +45,9 @@ make check
 %{_mandir}/man8/%{name}.8*
 
 %changelog
+* Wed Aug 28 2024 Michel Lind <salimma@centosproject.org> - 2:6.10-1.1
+- Backport commit fixing lanes parameter format specifier
+
 * Sat Aug 10 2024 Robert Scheck <robert@fedoraproject.org> - 2:6.10-1
 - Upgrade to 6.10 (#2303870)
 

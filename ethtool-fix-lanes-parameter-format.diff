@@ -1,0 +1,41 @@
+From 4cbff6fb763fea892deafbe8a190387bc9d3dbad Mon Sep 17 00:00:00 2001
+From: Danielle Ratson <danieller@nvidia.com>
+Date: Mon, 12 Aug 2024 17:11:11 +0300
+Subject: netlink: settings: Fix lanes parameter format specifier
+
+Lanes parameter is not printed well on ethtool base command causing the
+following output:
+
+$ ethtool swp1
+
+[..]
+        Speed: 400000Mb/s
+Segmentation fault (core dumped)
+
+Use the "%u" format specifier instead of "%s", since the lanes parameter
+type is unsigned integer and not a string.
+
+Fixes: bd1341cd2146 ("add json support for base command")
+Signed-off-by: Danielle Ratson <danieller@nvidia.com>
+Reviewed-by: Amit Cohen <amcohen@nvidia.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+---
+ netlink/settings.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/netlink/settings.c b/netlink/settings.c
+index 9dd688b..62dd339 100644
+--- a/netlink/settings.c
++++ b/netlink/settings.c
+@@ -527,7 +527,7 @@ int linkmodes_reply_cb(const struct nlmsghdr *nlhdr, void *data)
+ 		uint32_t val = mnl_attr_get_u32(tb[ETHTOOL_A_LINKMODES_LANES]);
+ 
+ 		print_banner(nlctx);
+-		print_uint(PRINT_ANY, "lanes", "\tLanes: %s\n", val);
++		print_uint(PRINT_ANY, "lanes", "\tLanes: %u\n", val);
+ 	}
+ 	if (tb[ETHTOOL_A_LINKMODES_DUPLEX]) {
+ 		uint8_t val = mnl_attr_get_u8(tb[ETHTOOL_A_LINKMODES_DUPLEX]);
+-- 
+cgit 1.2.3-korg
+
